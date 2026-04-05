@@ -1,3 +1,5 @@
+package Ecoevolve;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -124,6 +126,6 @@ public class Humanidad {
                 ", estabilidadSocial=" + estabilidadSocial +
                 ", saludMentalColectiva=" + saludMentalColectiva +
                 ", polarizacion=" + polarizacion +
-                '}';
+                "}";
     }
 }

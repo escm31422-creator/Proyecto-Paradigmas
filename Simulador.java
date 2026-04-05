@@ -1,66 +1,89 @@
+package Ecoevolve;
+
+import javax.swing.JOptionPane;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
+import java.util.Random;
 
 public class Simulador {
+
     private Humanidad humanidad;
-    private List<Decision> decisionesDisponibles;
+    private List<Evento> eventos;
+    private List<Decision> decisionesUniversales;
     private int turno;
+    private Random random;
 
     public Simulador() {
         humanidad = new Humanidad();
-        decisionesDisponibles = new ArrayList<>();
-        inicializarDecisiones();
+        eventos = new ArrayList<>();
+        decisionesUniversales = new ArrayList<>();
+        random = new Random();
         turno = 0;
+
+        inicializarEventos();
+        inicializarDecisionesUniversales();
     }
 
-    private void inicializarDecisiones() {
-        // Aquí creas las decisiones que el jugador podrá tomar
-        decisionesDisponibles.add(new Decision("Invertir en educación",
-                "Aumenta la empatía y la tecnología, pero cuesta recursos.",
-                10, 0, 5, 5, 8, -3));
+    private void inicializarEventos() {
+        eventos.add(new Evento("Crisis climática", "Tormentas y sequías afectan al mundo.", -30, 30, 0, -25, -20, 20));
+        eventos.add(new Evento("Revolución tecnológica", "Nuevas tecnologías disruptivas.", 0, -20, 40, 0, -15, 10));
+        eventos.add(new Evento("Epidemia", "Un virus se propaga rápidamente.", -35, -20, 0, -30, -30, 15));
+        eventos.add(new Evento("Protestas sociales", "El pueblo exige cambios inmediatos.", 25, 0, 0, -25, 20, -30));
+        eventos.add(new Evento("Inversión extranjera", "Se recibe inversión masiva.", 0, 0, 35, 25, 0, 10));
+        eventos.add(new Evento("Avance en educación", "Programas educativos masivos.", 30, 0, 25, 20, 25, 0));
+        eventos.add(new Evento("Conflicto internacional", "Tensiones con otros países.", -20, -15, 10, -25, -10, 35));
+        eventos.add(new Evento("Innovación en salud", "Nuevo tratamiento médico importante.", 15, 0, 20, 10, 35, 0));
+    }
 
-        decisionesDisponibles.add(new Decision("Promover energías limpias",
-                "Mejora la conciencia ambiental, pero ralentiza la tecnología.",
-                2, 15, -3, 4, 3, -2));
+    private void inicializarDecisionesUniversales() {
+        decisionesUniversales.add(new Decision("Educación", "Incrementa empatía y estabilidad", 
+                30, 0, 10, 25, 20, -15));
 
-        decisionesDisponibles.add(new Decision("Recortar impuestos",
-                "Aumenta la estabilidad social a corto plazo, pero aumenta la polarización.",
-                -5, -5, 0, 10, -2, 10));
+        decisionesUniversales.add(new Decision("Tecnología", "Incrementa tecnología pero puede afectar bienestar", 
+                0, -10, 40, 0, -20, 15));
 
-        // Añade más decisiones según necesites
+        decisionesUniversales.add(new Decision("Bienestar", "Mejora salud mental y empatía", 
+                25, 0, 10, 15, 35, -10));
     }
 
     public void jugar() {
-        Scanner sc = new Scanner(System.in);
-        while (!humanidad.verificarColapso() && turno < 10) { // 10 turnos máx
-            System.out.println("\n=== TURNO " + (turno+1) + " ===");
-            System.out.println(humanidad.mostrarEstadoActual());
+        while (!humanidad.verificarColapso() && turno < 8) {
+            Evento evento = eventos.get(random.nextInt(eventos.size()));
 
-            System.out.println("\nDecisiones disponibles:");
-            for (int i = 0; i < decisionesDisponibles.size(); i++) {
-                System.out.println((i+1) + ". " + decisionesDisponibles.get(i).getNombre());
+            String mensajeEvento = "TURNO " + (turno + 1) + ":\n" +
+                    evento.getNombre() + "\n" + evento.getDescripcion() +
+                    "\n\nEstado actual:\n" + humanidad.mostrarEstadoActual();
+
+            String[] opciones = new String[decisionesUniversales.size()];
+            for (int i = 0; i < decisionesUniversales.size(); i++) {
+                Decision d = decisionesUniversales.get(i);
+                opciones[i] = d.getNombre();
             }
 
-            System.out.print("Elige una opción: ");
-            int opcion = sc.nextInt() - 1;
+            int eleccion = JOptionPane.showOptionDialog(
+                    null,
+                    mensajeEvento,
+                    "Elige tu acción",
+                    JOptionPane.DEFAULT_OPTION,
+                    JOptionPane.INFORMATION_MESSAGE,
+                    null,
+                    opciones,
+                    opciones[0]
+            );
 
-            if (opcion >= 0 && opcion < decisionesDisponibles.size()) {
-                Decision elegida = decisionesDisponibles.get(opcion);
-                elegida.mostrarDecision();
+            if (eleccion >= 0 && eleccion < decisionesUniversales.size()) {
+                Decision elegida = decisionesUniversales.get(eleccion);
                 humanidad.aplicarImpacto(elegida);
-                turno++;
-            } else {
-                System.out.println("Opción inválida.");
             }
+
+            turno++;
         }
 
         if (humanidad.verificarColapso()) {
-            System.out.println("\n¡LA HUMANIDAD HA COLAPSADO! Game Over.");
+            JOptionPane.showMessageDialog(null, "¡LA HUMANIDAD HA COLAPSADO! Game Over.");
         } else {
-            System.out.println("\n¡Sobreviviste 10 turnos! Eres un gran líder.");
+            JOptionPane.showMessageDialog(null, "¡Sobreviviste 8 turnos! Eres un gran líder.");
         }
-        sc.close();
     }
 
     public static void main(String[] args) {
