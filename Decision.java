@@ -1,66 +1,34 @@
-public class Decision {
-    private String nombre;
-    private String descripcion;
-    private double impactoEmpatia;
-    private double impactoAmbiente;
-    private double impactoTecnologia;
-    private double impactoEstabilidad;
-    private double impactoSaludMental;
-    private double impactoPolarizacion;
+package Ecoevolve;
+
+public class Decision extends Suceso {
 
     // Constructor vacío
     public Decision() {}
 
-    // Constructor sobrecargado
+    // Constructor que usa el de la clase padre
     public Decision(String nombre, String descripcion,
                     double impactoEmpatia, double impactoAmbiente,
                     double impactoTecnologia, double impactoEstabilidad,
                     double impactoSaludMental, double impactoPolarizacion) {
-        this.nombre = nombre;
-        this.descripcion = descripcion;
-        this.impactoEmpatia = impactoEmpatia;
-        this.impactoAmbiente = impactoAmbiente;
-        this.impactoTecnologia = impactoTecnologia;
-        this.impactoEstabilidad = impactoEstabilidad;
-        this.impactoSaludMental = impactoSaludMental;
-        this.impactoPolarizacion = impactoPolarizacion;
+
+        super(nombre, descripcion,
+              impactoEmpatia, impactoAmbiente,
+              impactoTecnologia, impactoEstabilidad,
+              impactoSaludMental, impactoPolarizacion);
     }
 
-    // Getters y setters (pueden ser simples, sin validación compleja)
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
-
-    public String getDescripcion() { return descripcion; }
-    public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
-
-    public double getImpactoEmpatia() { return impactoEmpatia; }
-    public void setImpactoEmpatia(double impactoEmpatia) { this.impactoEmpatia = impactoEmpatia; }
-
-    public double getImpactoAmbiente() { return impactoAmbiente; }
-    public void setImpactoAmbiente(double impactoAmbiente) { this.impactoAmbiente = impactoAmbiente; }
-
-    public double getImpactoTecnologia() { return impactoTecnologia; }
-    public void setImpactoTecnologia(double impactoTecnologia) { this.impactoTecnologia = impactoTecnologia; }
-
-    public double getImpactoEstabilidad() { return impactoEstabilidad; }
-    public void setImpactoEstabilidad(double impactoEstabilidad) { this.impactoEstabilidad = impactoEstabilidad; }
-
-    public double getImpactoSaludMental() { return impactoSaludMental; }
-    public void setImpactoSaludMental(double impactoSaludMental) { this.impactoSaludMental = impactoSaludMental; }
-
-    public double getImpactoPolarizacion() { return impactoPolarizacion; }
-    public void setImpactoPolarizacion(double impactoPolarizacion) { this.impactoPolarizacion = impactoPolarizacion; }
-
-    // Método propio: mostrar la decisión
     public void mostrarDecision() {
-        System.out.println(nombre + ": " + descripcion);
-        System.out.println("Impactos: Empatía " + impactoEmpatia + ", Ambiente " + impactoAmbiente +
-                ", Tecnología " + impactoTecnologia + ", Estabilidad " + impactoEstabilidad +
-                ", Salud Mental " + impactoSaludMental + ", Polarización " + impactoPolarizacion);
+        System.out.println(getNombre() + ": " + getDescripcion());
+        System.out.println("Impactos: Empatía " + getImpactoEmpatia() +
+                ", Ambiente " + getImpactoAmbiente() +
+                ", Tecnología " + getImpactoTecnologia() +
+                ", Estabilidad " + getImpactoEstabilidad() +
+                ", Salud Mental " + getImpactoSaludMental() +
+                ", Polarización " + getImpactoPolarizacion());
     }
 
     @Override
     public String toString() {
-        return "Decision{nombre='" + nombre + "'}";
+        return "Decision{nombre='" + getNombre() + "'}";
     }
 }
